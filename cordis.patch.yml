@@ -1,0 +1,7 @@
+# Bundle layer contributed by lky-tech-wallpaper-switcher.
+#
+# The host half registers the storage/API route under /dsh-wallpaper and the
+# browser half is loaded by the client module system from ./client.
+- insert:
+    - id: wallpaper-switcher
+      name: lky-tech-wallpaper-switcher

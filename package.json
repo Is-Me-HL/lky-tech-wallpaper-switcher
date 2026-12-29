@@ -1,0 +1,53 @@
+{
+  "name": "lky-tech-wallpaper-switcher",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness (DSH) desktop client window-background plugin: adds a sidebar entry to set DSH's window background from local images (JPG/PNG/WebP, up to 25 MB each) or network URLs, switch instantly, manage the list, auto-rotate on a timer, and persist state across restarts; restoring the native look on uninstall.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/host.test.mjs tests/client.test.mjs",
+    "prepublishOnly": "npm test",
+    "pack:tgz": "pnpm pack --pack-destination dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "wallpaper",
+    "background",
+    "desktop"
+  ]
+}
